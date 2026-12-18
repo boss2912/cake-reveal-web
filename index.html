@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta id="theme-color-meta" name="theme-color" content="#050507" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Crimson Velvet Cake</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Prompt:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #050507;
+        color: #faf5f6;
+        overflow: hidden;
+      }
+      .screen--hidden {
+        display: none;
+      }
+      .hbd-message,
+      .transition-overlay,
+      .decode-popover {
+        visibility: hidden;
+        opacity: 0;
+        position: fixed;
+      }
+    </style>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- Page 1: Obsidian Passcode Gate (matches wireframe) -->
+    <main id="page-gate" class="screen screen--active">
+      <div class="gate-stage" id="gate-stage">
+        <div class="gate-card" id="gate-card">
+          <form id="gate-form" class="gate-form" novalidate>
+            <input
+              id="passcode-input"
+              class="gate-input"
+              type="text"
+              inputmode="text"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
+              enterkeyhint="done"
+              placeholder="กรอกรหัสผ่าน"
+              aria-label="รหัสผ่าน"
+            />
+            <button id="submit-btn" class="gate-button" type="submit">
+              ตกลง
+            </button>
+          </form>
+        </div>
+        <p
+          id="gate-error"
+          class="gate-error"
+          role="alert"
+          aria-live="polite"
+        ></p>
+      </div>
+      <div id="hbd-message" class="hbd-message" aria-live="polite" aria-hidden="true">
+        <p class="hbd-text">HBD ขอให้มีความสุขมากๆ สุขภาพแข็งแรง</p>
+      </div>
+      <p id="gate-privacy" class="gate-privacy">
+        เว็บไซต์นี้ไม่มีการจัดเก็บหรือบันทึกข้อมูลส่วนบุคคล
+      </p>
+    </main>
+
+    <!-- Screen Transition Iris Overlay -->
+    <div id="transition-overlay" class="transition-overlay" aria-hidden="true">
+      <div class="transition-bloom"></div>
+      <div class="transition-ring"></div>
+    </div>
+
+    <!-- Page 2: 3D Tiered Cake Stage -->
+    <section id="page-cake" class="screen screen--hidden" aria-hidden="true">
+      <canvas id="backdrop-canvas" class="stage-canvas stage-canvas--back"></canvas>
+      <canvas id="cake-canvas" class="stage-canvas stage-canvas--front"></canvas>
+      <div class="stage-controls">
+        <button id="music-btn" class="stage-pill" type="button" aria-pressed="false">
+          ปิดเสียง
+        </button>
+        <button id="back-btn" class="stage-pill" type="button">
+          กลับหน้าแรก
+        </button>
+      </div>
+
+      <button
+        id="info-btn"
+        class="stage-pill info-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="decode-popover"
+      >
+        ความหมายของรหัส
+      </button>
+
+      <aside
+        id="decode-popover"
+        class="decode-popover"
+        role="dialog"
+        aria-modal="false"
+        aria-labelledby="decode-title"
+        aria-hidden="true"
+      >
+        <div class="decode-header">
+          <h2 id="decode-title" class="decode-title">ความหมายของรหัส</h2>
+          <button
+            id="decode-close"
+            class="decode-close"
+            type="button"
+            aria-label="ปิดหน้าต่าง"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div class="decode-code">UFAUOLCd+9m52cf038CR0sry2cDx/jKawLCQyqyxuvX3+dH3</div>
+
+        <div class="decode-meaning">
+          <span class="decode-label">แปลว่า</span>
+          <p class="decode-quote">"HBD ขอให้มีความสุขมากๆ สุขภาพแข็งแรง"</p>
+        </div>
+
+        <ol class="decode-steps">
+          <li class="decode-step">
+            <span class="decode-step-num">1.</span>
+            <span class="decode-step-body">
+              ลดขนาดตัวอักษรภาษาไทย
+              <span class="decode-tech">(TIS-620 / Windows-874)</span>
+            </span>
+          </li>
+          <li class="decode-step">
+            <span class="decode-step-num">2.</span>
+            <span class="decode-step-body">
+              เข้าสมการล็อกข้อมูล
+              <span class="decode-tech">(Repeating-Key XOR Cipher)</span>
+            </span>
+          </li>
+          <li class="decode-step">
+            <span class="decode-step-num">3.</span>
+            <span class="decode-step-body">
+              บีบอัดรูปแบบการแสดงผล
+              <span class="decode-tech">(Base64 Encoding)</span>
+            </span>
+          </li>
+        </ol>
+      </aside>
+    </section>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
